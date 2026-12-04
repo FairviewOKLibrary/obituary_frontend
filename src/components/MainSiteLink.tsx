@@ -1,0 +1,1 @@
+export default function MainSiteLink(){const value=process.env.MAIN_SITE_URL||'https://www.fairviewoklibrary.org/';let url='https://www.fairviewoklibrary.org/';try{const parsed=new URL(value);if(parsed.protocol==='https:'||parsed.protocol==='http:')url=parsed.href;}catch{}return <a className="libraryReturn" href={url}>← Back to main site</a>}

@@ -1,3 +1,4 @@
+import MainSiteLink from "@/components/MainSiteLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,10 +34,10 @@ export default async function RecordPage({ params }: Params) {
   const { id } = await params;
   const record = await getRecord(id);
   if (!record) notFound();
-  if (record === "unavailable") return <div className={styles.page}><main className={styles.main}><Link href="/" className={styles.back}><ArrowLeftIcon size={16}/> Return to the collection</Link><div className={styles.unavailable}><BookIcon size={34}/><h1>Record temporarily unavailable</h1><p>We couldn’t load this record right now. Please try again or return to the obituary collection.</p><Link href={`/obituary/${encodeURIComponent(id)}`}>Try again →</Link></div></main></div>;
+  if (record === "unavailable") return <div className={styles.page}><main className={styles.main}><MainSiteLink/><br/><Link href="/" className={styles.back}><ArrowLeftIcon size={16}/> Return to the collection</Link><div className={styles.unavailable}><BookIcon size={34}/><h1>Record temporarily unavailable</h1><p>We couldn’t load this record right now. Please try again or return to the obituary collection.</p><Link href={`/obituary/${encodeURIComponent(id)}`}>Try again →</Link></div></main></div>;
   const hasImage = record.thumbnail && record.thumbnail.startsWith("https://");
   return <div className={styles.page}>
-    <header className={styles.header}><div className={styles.headerInner}><Link href="/" className={styles.brand}><BookIcon size={27}/><span>FAIRVIEW CITY LIBRARY</span></Link><Link href="/#records" className={styles.headerLink}>Explore the collection</Link></div></header>
+    <header className={styles.header}><div className={styles.headerInner}><Link href="/" className={styles.brand}><BookIcon size={27}/><span>FAIRVIEW CITY LIBRARY</span></Link><Link href="/#records" className={styles.headerLink}>Explore the collection</Link><MainSiteLink/></div></header>
     <main className={styles.main}>
       <Link href="/#records" className={styles.back}><ArrowLeftIcon size={16}/> Back to obituary collection</Link>
       <article className={styles.record}>

@@ -1,14 +1,16 @@
+import MainSiteLink from "@/components/MainSiteLink";
 import ObituaryExplorer from "@/components/ObituaryExplorer";
 import { ArrowRightIcon, BookIcon, HeartIcon } from "@/components/Icons";
 import styles from "@/styles/page.module.scss";
 
+export const dynamic = "force-dynamic";
 export default function Home() {
   return <>
     <a className={styles.skipLink} href="#search">Skip to obituary search</a>
     <header className={styles.siteHeader}>
       <div className={styles.headerInner}>
         <a href="/" className={styles.brand} aria-label="Fairview City Library Obituary Collection home"><span className={styles.brandIcon}><BookIcon size={27}/></span><span className={styles.brandText}><strong>FAIRVIEW</strong><small>CITY LIBRARY</small></span></a>
-        <nav aria-label="Main navigation" className={styles.nav}><a className={styles.navCurrent} href="#records" aria-current="page">Obituary collection</a><a href="#about">About the archive</a><a className={styles.navButton} href="#search">Search records <ArrowRightIcon size={15}/></a></nav>
+        <nav aria-label="Main navigation" className={styles.nav}><MainSiteLink/><a className={styles.navCurrent} href="#records" aria-current="page">Obituary collection</a><a href="#about">About the archive</a><a className={styles.navButton} href="#search">Search records <ArrowRightIcon size={15}/></a></nav>
       </div>
     </header>
     <main>

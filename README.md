@@ -32,3 +32,7 @@ npm run build
 ```
 
 No historical records are seeded or invented by the frontend. The real MySQL `obits` table and configured funeral-home feeds drive the results.
+
+## Shared library branding (updated)
+
+The obituary collection now uses Fairview orange `#ff671f`, charcoal and warm paper, while keeping the existing search and record layout. A **Back to main site** link is present on the search page, record headers, unavailable records and the not-found page. Set `MAIN_SITE_URL` to the public main library website URL in Coolify; the default is `https://www.fairviewoklibrary.org/`. Set `OBITUARY_API_URL` to the existing Express origin reachable from this container. Do not use localhost when Express runs in a separate container. No new tunnel or DNS configuration is needed. Dependency versions and lockfile are unchanged; run `npm ci`, `npm run build` and verify existing search behavior before replacing the live deployment.
