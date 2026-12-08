@@ -9,6 +9,7 @@ import {
   ChevronRightIcon, ExternalIcon, FilterIcon, HeartIcon, InfoIcon, SearchIcon,
 } from "./Icons";
 import ObituaryDialog from "./ObituaryDialog";
+import { searchObituaries } from "@/lib/obituary-api";
 import styles from "@/styles/page.module.scss";
 
 const PAGE_SIZE = 12;
@@ -67,13 +68,8 @@ function Explorer() {
     const params = new URLSearchParams({ limit: String(PAGE_SIZE), offset: String((currentPage - 1) * PAGE_SIZE), source });
     if (searched.trim()) params.set(currentField, searched.trim());
     setLoading(true); setError("");
-    fetch(`/api/obituaries?${params}`, { signal: controller.signal })
-      .then(async response => {
-        const body = (await response.json()) as ObituaryResponse;
-        if (!response.ok) throw new Error(body.message || "We couldn't load the obituary collection.");
-        return body;
-      })
-      .then(body => { setData(body); setLoading(false); })
+    searchObituaries(params, controller.signal)
+      .then(body => { if (!controller.signal.aborted) { setData(body); setLoading(false); } })
       .catch(cause => {
         if (controller.signal.aborted) return;
         setError(cause instanceof Error ? cause.message : "Unable to load records.");
