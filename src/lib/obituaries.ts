@@ -35,7 +35,7 @@ export const SEARCH_FIELDS: { value: SearchField; label: string }[] = [
 export const SOURCE_FILTERS: { value: SourceFilter; label: string; description: string }[] = [
   { value: "all", label: "All records", description: "Browse the full collection" },
   { value: "archive", label: "Library archive", description: "Local historical records" },
-  { value: "notices", label: "Funeral home notices", description: "Recent community notices" },
+  { value: "notices", label: "Funeral home notices", description: "Saved notices, including older records" },
 ];
 export function pageNumbers(current: number, total: number): (number | "ellipsis")[] {
   if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
